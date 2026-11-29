@@ -15,6 +15,12 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy</Link>
         </nav>
       </div>
+      <Link href="/about#who" className="site-foot-team">
+        <img src="/brand/circle-mark.png" alt="" width={20} height={20} />
+        <span>
+          Built by <strong>Team Circle</strong> · FTC 22755 · Wolmer&apos;s Boys&apos; School
+        </span>
+      </Link>
       <p className="site-foot-credit">
         Official results come from{" "}
         <a href="https://ftcscout.org" target="_blank" rel="noreferrer">

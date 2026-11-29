@@ -62,6 +62,12 @@ export default function AboutPage() {
           scout who added it. If you&apos;d like to help scout, ask a site admin for an invite.
         </p>
 
+        <h2 id="who">Who made it</h2>
+        <p>
+          Built and run by <strong>Circle (FTC 22755)</strong>, the robotics team at Wolmer&apos;s Boys&apos; School in
+          Kingston. Any team can use it.
+        </p>
+
         <h2>Not an official site</h2>
         <p>
           This site is run by volunteers. It isn&apos;t made or endorsed by <em>FIRST</em>, FTCScout or FTC Jamaica.

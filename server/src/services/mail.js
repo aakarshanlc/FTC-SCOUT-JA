@@ -51,10 +51,10 @@ export async function sendMail({ to, subject, paragraphs, button, unsubscribe })
 
   const html = `<!doctype html><html><body style="margin:0;background:#f3f1ec;font-family:Arial,Helvetica,sans-serif;color:#17181c">
 <div style="max-width:560px;margin:0 auto;padding:28px 20px">
-<div style="font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px">FTC Scout <span style="color:#ff5b14">Jamaica</span></div>
+<div style="font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px">FTC Scout <span style="color:#00843d">Jamaica</span></div>
 <div style="background:#fff;border:1px solid #e3dfd5;border-radius:14px;padding:24px;font-size:15px;line-height:1.6">
 ${paragraphs.map((p) => `<p style="margin:0 0 14px">${escapeHtml(p).replace(/\n/g, "<br>")}</p>`).join("\n")}
-${button ? `<p style="margin:20px 0 4px"><a href="${escapeHtml(button.url)}" style="display:inline-block;background:#ff5b14;color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:999px">${escapeHtml(button.label)}</a></p>` : ""}
+${button ? `<p style="margin:20px 0 4px"><a href="${escapeHtml(button.url)}" style="display:inline-block;background:#00843d;color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:999px">${escapeHtml(button.label)}</a></p>` : ""}
 </div>
 ${unsubscribe ? `<p style="font-size:12px;color:#77756e;margin:16px 4px 0">You signed up for FTC Scout Jamaica email updates. <a href="${escapeHtml(unsubscribe)}" style="color:#77756e">Unsubscribe</a></p>` : ""}
 </div></body></html>`;
