@@ -11,9 +11,14 @@
   --ink-2: #4a4d57;
   --ink-3: #7c7f88;
 
-  --signal: #ff5b14; /* primary accent */
+  /* Jamaican flag colours, used as quiet accents. The green is a shade deeper
+     than the flag's (#009b3a) so white text on it stays readable. */
+  --signal: #00843d; /* primary accent: Jamaica green */
   --signal-ink: #ffffff;
-  --signal-soft: #ffe7dc;
+  --signal-soft: #e1f2e7;
+  --ja-green: #009b3a;
+  --ja-gold: #fed100;
+  --ja-black: #111111;
   --red: #d93a3a;
   --red-soft: #fbe3e1;
   --blue: #2463eb;
@@ -39,9 +44,10 @@
   --ink-2: #b3b8c3;
   --ink-3: #7d8392;
 
-  --signal: #ff6a26;
-  --signal-ink: #140a05;
-  --signal-soft: #3a1d10;
+  --signal: #2fbf68;
+  --signal-ink: #04140a;
+  --signal-soft: #10291a;
+  --ja-black: #000000;
   --red: #ff5f5f;
   --red-soft: #3a1b1d;
   --blue: #5b8cff;
@@ -183,7 +189,7 @@ textarea {
   bottom: -6px;
   width: 16px;
   height: 16px;
-  background: var(--signal);
+  background: var(--ja-gold);
   transform: rotate(45deg);
 }
 .brand-name {
@@ -1762,3 +1768,38 @@ table.data {
 /* season chips: game name after the years */
 .chip-game { font-weight: 600; letter-spacing: 0.02em; opacity: 0.7; }
 .chip[aria-pressed="true"] .chip-game { opacity: 0.85; }
+
+/* ───────── Jamaican accents ───────── */
+/* a thin green / gold / black line along the top of the header */
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ja-green) 0 45%, var(--ja-gold) 45% 55%, var(--ja-black) 55% 100%);
+  opacity: 0.9;
+}
+:root[data-theme="dark"] .topbar::before {
+  background: linear-gradient(90deg, var(--ja-green) 0 45%, var(--ja-gold) 45% 55%, #3a3a3a 55% 100%);
+}
+/* gold for first place and the highlighted tile corner */
+.rank.r1 {
+  background: var(--ja-gold);
+  color: #1a1400;
+}
+.tile.accent::before {
+  background: linear-gradient(225deg, var(--ja-gold) 50%, transparent 50%);
+}
+
+
+/* team credit in the footer */
+.site-foot-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+.site-foot-team img { border-radius: 5px; flex-shrink: 0; opacity: 0.9; }
+.site-foot-team strong { color: var(--ink); font-weight: 600; }
+.site-foot-team:hover span { text-decoration: underline; text-underline-offset: 3px; }
