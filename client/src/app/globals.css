@@ -1803,3 +1803,61 @@ table.data {
 .site-foot-team img { border-radius: 5px; flex-shrink: 0; opacity: 0.9; }
 .site-foot-team strong { color: var(--ink); font-weight: 600; }
 .site-foot-team:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───────── logo (see components/Logo.tsx) ─────────
+   Barlow Condensed caps are 0.70em tall; the S path's 34-unit height matches
+   that, so the 44-unit SVG box is 0.906em tall, 0.659em wide, and its bottom
+   sits 5 units (0.103em) below the baseline. */
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--ink);
+  line-height: 1;
+}
+.logo-line {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--ff-display), sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.logo-s {
+  width: 0.659em;
+  height: 0.906em;
+  align-self: baseline;
+  position: relative;
+  top: 0.103em;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.logo-word {
+  line-height: 1;
+}
+.logo-tag {
+  margin-left: 0.18em;
+  padding: 0.1em 0.2em 0.08em;
+  border-radius: 0.14em;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-family: var(--ff-mono), monospace;
+  font-weight: 700;
+  font-size: 0.34em;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  position: relative;
+  top: -0.95em; /* top of the tag lines up with the top of the caps */
+}
+.logo-sub {
+  font-family: var(--ff-mono), monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-left: 0.12em;
+}
+@media (max-width: 380px) {
+  .logo-sub { display: none; }
+}

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 import { fetcher, type SearchHit } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { Logo } from "@/components/Logo";
 import {
   IconCalendar,
   IconHome,
@@ -40,12 +41,8 @@ export function HeaderShell({ path }: { path: string }) {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/" className="brand" aria-label="FTC Scout home">
-            <span className="brand-mark">FS</span>
-            <span className="brand-name">
-              FTC Scout
-              <small>JAMAICA · 2026–27</small>
-            </span>
+          <Link href="/" className="brand" aria-label="FTC Scout Jamaica home">
+            <Logo />
           </Link>
           <nav className="nav" aria-label="Main">
             {NAV.map(({ href, label }) => (

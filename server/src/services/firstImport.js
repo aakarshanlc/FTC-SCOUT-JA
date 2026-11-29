@@ -121,7 +121,9 @@ async function updateTeams(events) {
   for (const ev of [...events].sort((a, b) => a.season - b.season)) {
     for (const t of ev.teams) {
       // Visiting teams stay on event pages but aren't added to the region's team list.
-      if (country && t.country && t.country !== country) continue;
+      // FIRST sometimes leaves `country` blank; the city then ends with it ("Santo Domingo, 01, Dominican Republic").
+      const from = t.country || t.city?.split(",").at(-1)?.trim() || "";
+      if (country && from && from !== country) continue;
       const cur = latest.get(t.team) ?? { robotNames: {} };
       if (t.robotName) cur.robotNames[ev.season] = t.robotName;
       latest.set(t.team, { ...cur, ...t, season: ev.season, robotNames: cur.robotNames });
@@ -158,6 +160,14 @@ async function updateTeams(events) {
     },
   }));
   if (ops.length) await Team.bulkWrite(ops, { ordered: false });
+  if (country) {
+    // Remove visiting teams an earlier import added: only FIRST knows them (no FTCScout data, no sheet school).
+    await Team.deleteMany({
+      ftc: null,
+      $or: [{ org: { $exists: false } }, { org: "" }],
+      "first.city": { $exists: true, $not: new RegExp(`${country}\\s*$`, "i") },
+    });
+  }
   return ops.length;
 }
 
